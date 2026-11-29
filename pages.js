@@ -27,12 +27,15 @@
   var anchor=end<kids.length?kids[end]:null;
   f.insertBefore(b1,anchor);f.insertBefore(pager,anchor);f.insertBefore(b2,anchor);
   var bars=[b1,b2],cur=0;
+  // hearts, claps and the note form wait for the last page
+  var askNotes=[].slice.call(document.querySelectorAll('.heartnote,.readnote,.lyket-wrap,[data-lyket-id]')).map(function(e){return e.closest('.heartnote,.readnote')||e});
   var rt;function redesk(){clearTimeout(rt);rt=setTimeout(function(){['.season-desk','.season-over'].forEach(function(q){var e=document.querySelector(q);if(e)e.style.height='0px'});window.dispatchEvent(new Event('resize'))},300)}
   function show(i,dir){
     i=Math.max(0,Math.min(pages.length-1,i));
     pages.forEach(function(p,j){p.classList.toggle('on',j==i);p.classList.remove('in-l','in-r')});
     if(dir){void pages[i].offsetWidth;pages[i].classList.add(dir>0?'in-r':'in-l')}
     cur=i;
+    askNotes.forEach(function(e){e.style.display=(i==pages.length-1)?'':'none'});
     bars.forEach(function(b){b.querySelector('.num').textContent=(i+1)+' / '+pages.length;
       b.querySelector('.prev').disabled=i==0;b.querySelector('.next').disabled=i==pages.length-1});
     if(dir){var t=b1.getBoundingClientRect().top;if(t<0)window.scrollTo(0,window.scrollY+t-10)}
