@@ -236,3 +236,17 @@ body.lace-page footer.site-foot p{background:rgba(246,238,220,.92)!important}
 .roma .fila b{font-weight:600}
 .roma .stamp{top:auto;bottom:50px;right:12px}
 @media (max-width:760px){.coll.scatter>.tk.roma{flex-basis:auto;width:66%;margin:0 17%}}
+
+/* We Call It Flamenco: Spanish ticket, crumpled, with a wine mark */
+.flam{width:232px;box-sizing:border-box;display:flex;flex-direction:column;text-align:center;color:#2B1E18;background-color:#F4E6CC;background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.6),transparent 55%),linear-gradient(103deg,transparent 33%,rgba(120,80,50,.16) 34%,transparent 36%),linear-gradient(77deg,transparent 58%,rgba(120,80,50,.13) 59%,transparent 61.5%),linear-gradient(168deg,transparent 46%,rgba(255,255,255,.35) 47%,transparent 49%);border-top:9px solid #A51D24;border-bottom:9px solid #1E1512;clip-path:polygon(0 1%,9% 0,22% .8%,36% .1%,51% 1%,66% .2%,80% .9%,93% 0,100% 1.2%,99.3% 24%,100% 49%,99.2% 73%,100% 99%,88% 100%,74% 99.2%,59% 100%,45% 99.1%,30% 100%,16% 99.3%,0 100%,.7% 76%,0 51%,.8% 26%)}
+.flam .fl-pre{display:block;margin:10px 12px 0;font-family:'Crimson Pro',Georgia,serif;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#A51D24}
+.flam .fan{display:block;width:84px;height:56px;margin:6px auto 0}
+.flam .h{display:block;margin:4px 12px 2px;font-family:'Crimson Pro',Georgia,serif;font-style:italic;font-weight:600;font-size:29px;line-height:1.02;color:#7E1418}
+.flam .ole{display:block;font-family:'Marck Script',Caveat,cursive;font-size:20px;color:#A51D24;margin:0 0 6px}
+.flam .p{display:block;font-family:Caveat,cursive;font-size:19px;line-height:1.15;padding:0 16px 10px}
+.flam .k{display:block;font-family:'Special Elite',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#5E4A3A;padding:0 12px 12px}
+.flam .ent{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:8px 14px 7px;border-top:2px dashed #A8885E;background:rgba(165,29,36,.08);font-family:'Crimson Pro',Georgia,serif;font-size:13.5px;letter-spacing:.24em;text-transform:uppercase;color:#7E1418}
+.flam .ent b{font-weight:600}
+.flam .wine{position:absolute;z-index:4;right:-22px;bottom:34px;width:118px;height:118px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 54%,rgba(112,18,34,.62) 57%,rgba(112,18,34,.3) 61%,transparent 64%),radial-gradient(circle at 38% 40%,rgba(112,18,34,.16),transparent 60%);transform:rotate(18deg);mix-blend-mode:multiply}
+.flam .wine::after{content:"";position:absolute;left:-14px;top:22px;width:14px;height:10px;border-radius:50%;background:rgba(112,18,34,.55);box-shadow:-10px 14px 0 -2px rgba(112,18,34,.3),-4px 30px 0 -4px rgba(112,18,34,.25)}
+@media (max-width:760px){.coll.scatter>.tk.flam{flex-basis:auto;width:66%;margin:0 17%}}
