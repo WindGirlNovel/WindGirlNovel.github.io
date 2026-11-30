@@ -107,6 +107,9 @@
     if (window.innerWidth < 1100) return;
     var sheet = document.querySelector(".sheet"); if (!sheet) return;
     var page = (location.pathname.split("/").pop() || "index.html");
+    // culture pages are about what I saw, not about writing: no mug or pencils there
+    var culturePages = /^(delirium|issyk|akunin|libertango|spoonful-of-love|flamenco|salome|sweet-halloween|dakar-2000|october-2023|my-day|momo|healing|sweet-monday)(-ru)?\.html$/;
+    if (culturePages.test(page)) return;
     var v = document.documentElement.getAttribute("data-prop");
     if (!v) {
       if (/^(index|ru)\.html$/.test(page) || page === "") v = "a";
