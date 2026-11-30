@@ -111,6 +111,7 @@
     var culturePages = /^(delirium|issyk|akunin|libertango|spoonful-of-love|flamenco|salome|sweet-halloween|dakar-2000|october-2023|my-day|momo|healing|sweet-monday)(-ru)?\.html$/;
     if (culturePages.test(page)) return;
     var v = document.documentElement.getAttribute("data-prop");
+    if (v === "none") return;
     if (!v) {
       if (/^(index|ru)\.html$/.test(page) || page === "") v = "a";
       else if (/standards/.test(page)) v = "b";
