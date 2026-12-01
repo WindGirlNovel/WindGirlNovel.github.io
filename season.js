@@ -118,15 +118,33 @@
       else if (/ny-11/.test(page)) v = "c";
       else { var h = 0; for (var i = 0; i < page.length; i++) h = (h * 31 + page.charCodeAt(i)) % 997; v = "abc"[h % 3]; }
     }
-    var r = sheet.getBoundingClientRect();
-    // optional: <html data-prop-near="#id"> puts the mug and pencils beside that element
-    var near = document.documentElement.getAttribute("data-prop-near"), nearEl = near && document.querySelector(near);
-    var dy = nearEl ? (nearEl.getBoundingClientRect().top - r.top) : (v === "a" ? 520 : 1350);
-    if (window.innerWidth - r.right < 90) return;
+    var r = sheet.getBoundingClientRect(), H = document.documentElement;
+    var w = 210, overlap = 95, ph = v === "p" ? 175 : 300;          // drawn size of the props
+    // options on <html>: data-prop-near="#id" (beside it) or "#id:below" (under it); data-prop-side="in-left" (inside the page, on the left)
+    var near = H.getAttribute("data-prop-near"), below = near && /:below$/.test(near);
+    var nearEl = near && document.querySelector(near.replace(/:below$/, ""));
+    var side = H.getAttribute("data-prop-side");
+    var x, dy;
+    if (side === "in-left") x = r.left + 150;
+    else { if (window.innerWidth - r.right < 90) return; x = Math.min(r.right - overlap, document.documentElement.clientWidth - w - 6); }
+    if (nearEl) { var nb = nearEl.getBoundingClientRect(); dy = (below ? nb.bottom + 20 : nb.top) - r.top; }
+    else {
+      // find a quiet spot by the right edge: no photos, notes or text under the mug and pencils
+      var pref = v === "a" ? 520 : 1350, busy = [];
+      sheet.querySelectorAll("img,video,iframe,figure,.polaroid,.sticky,.tornq,.mnote,.wnote,.clip,.heartnote,.readnote,blockquote,a,button,input,textarea,h1,h2,h3,h4").forEach(function (e) {
+        if (e.closest("#deskprop")) return; var b = e.getBoundingClientRect(); if (b.width && b.height) busy.push([b.left, b.top - r.top, b.right, b.bottom - r.top, 1]);
+      });
+      var tw = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+      while ((n = tw.nextNode())) { if (!n.textContent.trim()) continue; rg.selectNodeContents(n); var rs = rg.getClientRects(); for (var q = 0; q < rs.length; q++) busy.push([rs[q].left, rs[q].top - r.top, rs[q].right, rs[q].bottom - r.top, 0]); }
+      var xt = (side === "in-left" ? x - 30 : r.right - 120), x0 = (side === "in-left" ? x - 30 : r.right - 240), x1 = (side === "in-left" ? x + w + 30 : r.right), maxY = r.height - ph - 40;
+      function cost(y) { var c = 0; for (var k = 0; k < busy.length; k++) { var o = busy[k]; var ox = Math.min(o[2], x1) - Math.max(o[0], o[4] ? x0 : xt), oy = Math.min(o[3], y + ph + 30) - Math.max(o[1], y - 40); if (ox > 0 && oy > 0) c += ox * oy; } return c; }
+      dy = null; var best = Infinity;
+      for (var yy = 120; yy <= maxY; yy += 30) { var c = cost(yy) * 1000 + Math.abs(yy - pref); if (c < best) { best = c; dy = yy; } }
+      if (dy === null) dy = pref;
+    }
     var img = document.createElement("img");
     img.id = "deskprop"; img.src = "photos/desk-" + v + ".svg"; img.alt = ""; img.setAttribute("aria-hidden", "true");
-    var w = 210, overlap = 95;
-    img.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:" + w + "px;left:" + Math.min(r.right - overlap, document.documentElement.clientWidth - w - 6) + window.scrollX + "px;top:" + (r.top + window.scrollY + dy) + "px;transform:rotate(" + (v === "a" ? 6 : -4) + "deg)";
+    img.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:" + w + "px;left:" + (x + window.scrollX) + "px;top:" + (r.top + window.scrollY + dy) + "px;transform:rotate(" + (v === "a" ? 6 : -4) + "deg)";
     document.body.appendChild(img);
   }
   window.addEventListener("load", place);
