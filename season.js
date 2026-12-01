@@ -119,11 +119,14 @@
       else { var h = 0; for (var i = 0; i < page.length; i++) h = (h * 31 + page.charCodeAt(i)) % 997; v = "abc"[h % 3]; }
     }
     var r = sheet.getBoundingClientRect();
+    // optional: <html data-prop-near="#id"> puts the mug and pencils beside that element
+    var near = document.documentElement.getAttribute("data-prop-near"), nearEl = near && document.querySelector(near);
+    var dy = nearEl ? (nearEl.getBoundingClientRect().top - r.top) : (v === "a" ? 520 : 1350);
     if (window.innerWidth - r.right < 90) return;
     var img = document.createElement("img");
     img.id = "deskprop"; img.src = "photos/desk-" + v + ".svg"; img.alt = ""; img.setAttribute("aria-hidden", "true");
     var w = 210, overlap = 95;
-    img.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:" + w + "px;left:" + Math.min(r.right - overlap, document.documentElement.clientWidth - w - 6) + window.scrollX + "px;top:" + (r.top + window.scrollY + (v === "a" ? 520 : 1350)) + "px;transform:rotate(" + (v === "a" ? 6 : -4) + "deg)";
+    img.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:" + w + "px;left:" + Math.min(r.right - overlap, document.documentElement.clientWidth - w - 6) + window.scrollX + "px;top:" + (r.top + window.scrollY + dy) + "px;transform:rotate(" + (v === "a" ? 6 : -4) + "deg)";
     document.body.appendChild(img);
   }
   window.addEventListener("load", place);
