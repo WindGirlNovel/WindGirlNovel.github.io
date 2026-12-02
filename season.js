@@ -126,7 +126,9 @@
     var side = H.getAttribute("data-prop-side");
     var x, dy;
     if (side === "in-left") x = r.left + 150;
+    else if (side === "in-right") x = r.left + r.width * 0.58;
     else { if (window.innerWidth - r.right < 90) return; x = Math.min(r.right - overlap, document.documentElement.clientWidth - w - 6); }
+    x += parseInt(H.getAttribute("data-prop-shift") || "0", 10);   // optional nudge left (-) or right (+)
     if (nearEl) { var nb = nearEl.getBoundingClientRect(); dy = (below ? nb.bottom + 20 : nb.top) - r.top; }
     else {
       // find a quiet spot by the right edge: no photos, notes or text under the mug and pencils
