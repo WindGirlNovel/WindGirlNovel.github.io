@@ -35,6 +35,9 @@
   .boardbar button{all:unset;cursor:pointer;font-size:24px;padding:0 8px;color:#7A2E2A}
   .boardbar .dots{display:flex;gap:5px}.boardbar .dots i{width:6px;height:6px;border-radius:50%;background:#CDBB9A}.boardbar .dots i.on{background:#7A2E2A;transform:scale(1.3)}
   .legend{display:none}
+  .stats{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0!important;padding:18px 0 22px!important;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .stats .wnote{flex:0 0 80%!important;max-width:none!important;margin:0 10%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;transform:none!important}
 }
 </style>
 </head>
@@ -70,6 +73,7 @@
 .torn .pg{background:#F7EEDA;padding:16px 14px 18px 16px;border-radius:2px 14px 3px 2px;
 .torn img{display:block;width:100%;height:auto;filter:contrast(.98) brightness(1.02) !important}
 .sheet img.orig{filter:none !important}</style><style>.case{margin-top:40px}
+.case2{margin-top:56px}
 .case-kicker{margin:0 0 12px 6px;font-family:'Special Elite',monospace;font-size:15px;color:#5E5A52}
 .board{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;padding:44px 36px 48px;border-radius:6px 14px 8px 12px;
 .threads,.pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -77,6 +81,7 @@
 .note .pin{visibility:hidden}
 .note{position:relative;z-index:2;padding:30px 20px 22px;transform:rotate(var(--r));box-shadow:2px 7px 10px rgba(40,20,0,.35);font-family:Caveat,cursive;color:#2E2B26}
 .note p{margin:0;font-size:21px;line-height:1.2}
+.note .where{margin-top:10px;font-family:'Special Elite',monospace;font-size:13px;color:#5E5A52;letter-spacing:.04em}
 .note .big{font-family:Kalam,cursive;font-weight:700;font-size:23px;line-height:1.15;margin-bottom:8px}
 .note.y{background:#F3E39A}.note.p{background:#F2C6C2}.note.g{background:#CFE3B8}.note.b{background:#C9DCEB}
 .note.c{background:#FBF6EA;background-image:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(96,128,160,.3) 25px 26px);border-top:4px solid rgba(176,70,60,.5)}
@@ -96,15 +101,15 @@
 .wnote{position:relative}</style><section id="research-page" style="display: flex; flex-direction: column; gap: 22px; padding-top: 22px">
 <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 15px; color: #5E5A52">independent research · Nov 2026 – present</p>
 <h2 style="margin: 0; font-family: Kalam, cursive; font-weight: 700; font-size: 42px; line-height: 1.15; transform: rotate(-0.8deg); transform-origin: left">How Durable Are the Earnings?</h2>
-<p style="margin: 0; font-size: 23px; line-height: 1.6; max-width: 700px">Most "best majors" lists answer one question: <em>how well will I earn with this major?</em> I asked a second one: <em>how reliable and long-lasting are those earnings in New York?</em> The project follows 179 New York bachelor's majors into the jobs their graduates hold, using only public data.</p>
+<p style="margin: 0; font-size: 23px; line-height: 1.6; max-width: 700px">Most "best majors" lists answer one question: <em>how well will I earn with this major?</em> I asked a second one: <em>how reliable and long-lasting are those earnings in New York?</em> The project follows 179 New York bachelor's majors into the jobs their graduates hold, and what it costs to start again at any age, using only public data.</p>
 
-<div style="display: flex; flex-wrap: wrap; gap: 26px 34px; padding: 16px 0 6px 10px">
+<div class="stats" style="display: flex; flex-wrap: wrap; gap: 26px 34px; padding: 16px 0 6px 10px">
 <div class="wnote" style="flex: 1 1 220px; max-width: 280px; transform: rotate(-2deg); background: #F3E39A; padding: 22px 22px 26px; box-shadow: 2px 6px 10px rgba(60,40,10,0.22)">
 <p style="margin: 0; font-family: Kalam, cursive; font-weight: 700; font-size: 46px; line-height: 1">0.26</p>
 <p style="margin: 8px 0 0; font-family: Caveat, cursive; font-size: 23px; line-height: 1.2; color: #3A362F">how closely pay and durability move together. a high salary is not a hedge</p>
 </div>
 <div class="wnote" style="flex: 1 1 220px; max-width: 290px; transform: rotate(1.6deg) translateY(18px); background: #FBF6EA; padding: 22px 22px 26px; box-shadow: 2px 6px 10px rgba(60,40,10,0.22); border-top: 22px solid rgba(226,214,180,0.8)">
-<p style="margin: 0; font-family: Kalam, cursive; font-weight: 700; font-size: 46px; line-height: 1"><span style="position: relative; display: inline-block">17 of 21<svg aria-hidden="true" viewBox="0 0 200 80" preserveAspectRatio="none" style="position: absolute; left: -16px; top: -12px; width: calc(100% + 32px); height: calc(100% + 24px)"><path d="M30 12 C 120 -2, 196 18, 190 42 C 184 72, 40 80, 12 50 C -4 30, 40 8, 110 10" fill="none" stroke="#5E5A52" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path></svg></span></p>
+<p style="margin: 0; font-family: Kalam, cursive; font-weight: 700; font-size: 46px; line-height: 1"><span style="position: relative; display: inline-block">15 of 21<svg aria-hidden="true" viewBox="0 0 200 80" preserveAspectRatio="none" style="position: absolute; left: -16px; top: -12px; width: calc(100% + 32px); height: calc(100% + 24px)"><path d="M30 12 C 120 -2, 196 18, 190 42 C 184 72, 40 80, 12 50 C -4 30, 40 8, 110 10" fill="none" stroke="#5E5A52" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path></svg></span></p>
 <p style="margin: 8px 0 0; font-family: Caveat, cursive; font-size: 23px; line-height: 1.2; color: #3A362F">job groups where official forecasts underestimated growth. choosing a major = betting on a forecast</p>
 </div>
 <div class="wnote" style="flex: 1 1 220px; max-width: 270px; transform: rotate(-0.6deg) translateY(-6px); background: #E9D7C0; padding: 22px 22px 26px; box-shadow: 2px 6px 10px rgba(60,40,10,0.22)">
@@ -118,17 +123,32 @@
 <div class="board" id="board">
 <svg class="threads" id="threads" aria-hidden="true"></svg>
 <svg class="pins" id="pins" aria-hidden="true"></svg>
-<div class="note q" data-pin="q" style="--r:-1.2deg"><span class="pin red"></span><p class="big">Who lands softly when AI moves in?</p><p>New York majors, followed into the jobs they lead to, the doors out of those jobs, and the people in them</p></div>
-<div class="note y" data-pin="pay" style="--r:2deg"><span class="pin red"></span><p class="big">AI doesn't check your salary</p><p>the best-paid and the lowest-paid majors can face the same AI pressure</p></div>
-<div class="note p" data-pin="tech" style="--r:-2.4deg"><span class="pin red"></span><p class="big">Math travels. Code, right now, doesn't</p><p>a math degree opens about 18 doors to similar-paying work. computer science: fewer than 1 that isn't under the same AI pressure</p></div>
-<div class="note b" data-pin="hard" style="--r:1.4deg"><span class="pin red"></span><p class="big">16% of New York jobs: a hard landing</p><p>older workforce, few ways out, high AI pressure, all at once. think office clerks, secretaries, bookkeepers, accountants</p></div>
-<div class="note c" data-pin="fc" style="--r:-0.8deg"><span class="pin red"></span><p class="big">Forecasts couldn't rank majors</p><p>a decade later, the official growth projections had put majors in no better order than chance</p></div>
-<div class="note g" data-pin="doors" style="--r:2.6deg"><span class="pin green"></span><p class="big">Firm ground comes with more doors</p><p>majors whose jobs hold up also tend to have more ways out. nursing: about 36</p></div>
-<div class="note y" data-pin="school" style="--r:-1.8deg"><span class="pin green"></span><p class="big">Same major, different cushion</p><p>selective schools: about +18% pay in the same major. for-profits: about −18%. SUNY and CUNY grads sit on the firmest ground</p></div>
-<div class="note p" data-pin="col" style="--r:1deg"><span class="pin red"></span><p class="big">Colleges follow enrollment, not AI</p><p>programs in the most AI-pressured majors aren't closing any faster. yet</p></div>
-<div class="note g" data-pin="mgr" style="--r:-2deg"><span class="pin green"></span><p class="big">The manager's 27 doors</p><p>a hotel manager's skills bridge into dozens of other management jobs. retraining into code can mean walking past them to the most crowded door</p></div>
+<div class="note q" data-pin="q" style="--r:-1.2deg"><span class="pin red"></span><p class="big">Who lands softly when AI moves in?</p><p>New York majors, followed into the jobs they lead to, the doors out of those jobs, and the people in them</p><p class="where">New York</p></div>
+<div class="note y" data-pin="pay" style="--r:2deg"><span class="pin red"></span><p class="big">AI doesn't check your salary</p><p>the best-paid and the lowest-paid majors can face the same AI pressure</p><p class="where">New York</p></div>
+<div class="note p" data-pin="tech" style="--r:-2.4deg"><span class="pin red"></span><p class="big">Math travels. Code, right now, doesn't</p><p>a math degree opens about 18 doors to similar-paying work. computer science: fewer than 1 that isn't under the same AI pressure</p><p class="where">New York</p></div>
+<div class="note b" data-pin="hard" style="--r:1.4deg"><span class="pin red"></span><p class="big">16% of New York jobs: a hard landing</p><p>older workforce, few ways out, high AI pressure, all at once. think office clerks, secretaries, bookkeepers, accountants</p><p class="where">New York</p></div>
+<div class="note c" data-pin="fc" style="--r:-0.8deg"><span class="pin red"></span><p class="big">Forecasts couldn't rank majors</p><p>a decade later, the official growth projections had put majors in no better order than chance</p><p class="where">New York</p></div>
+<div class="note g" data-pin="doors" style="--r:2.6deg"><span class="pin green"></span><p class="big">Firm ground comes with more doors</p><p>majors whose jobs hold up also tend to have more ways out. nursing: about 36</p><p class="where">New York</p></div>
+<div class="note y" data-pin="school" style="--r:-1.8deg"><span class="pin green"></span><p class="big">Same major, different cushion</p><p>selective schools: about +18% pay in the same major. for-profits: about −18%. SUNY and CUNY grads sit on the firmest ground</p><p class="where">New York</p></div>
+<div class="note p" data-pin="col" style="--r:1deg"><span class="pin red"></span><p class="big">Colleges follow enrollment, not AI</p><p>programs in the most AI-pressured majors aren't closing any faster. yet</p><p class="where">New York</p></div>
+<div class="note g" data-pin="mgr" style="--r:-2deg"><span class="pin green"></span><p class="big">The manager's 27 doors</p><p>a hotel manager's skills bridge into dozens of other management jobs. retraining into code can mean walking past them to the most crowded door</p><p class="where">New York</p></div>
 </div>
 <p class="legend"><span class="sw red"></span> red thread: where it hurts &nbsp;&nbsp; <span class="sw green"></span> green thread: where there's a way out &nbsp;&nbsp; tendencies, not predictions</p>
+<div class="case case2">
+<p class="case-kicker">the second case · when a job goes, and starting again</p>
+<div class="board" id="board2">
+<svg class="threads" aria-hidden="true"></svg>
+<svg class="pins" aria-hidden="true"></svg>
+<div class="note c" data-pin="miss" style="--r:1.6deg"><span class="pin red"></span><p class="big">The forecasts miss the same way twice</p><p>the jobs official forecasts underestimate tend to be underestimated again in the next round</p><p class="where">US</p></div>
+<div class="note p" data-pin="back55" style="--r:-1.4deg"><span class="pin red"></span><p class="big">After 55, the road back is steeper</p><p>under 35, about 3 in 4 people who lose a long-held job are working again. at 55–64, 6 in 10, and 4 in 10 of them earn at least 20% less</p><p class="where">US</p></div>
+<div class="note g" data-pin="keepjob" style="--r:2.2deg"><span class="pin green"></span><p class="big">Back to school after 45? Keep the job</p><p>a bachelor's studied full-time pays off in about half of fields at 45. studied part-time online while working, in about 8 in 10</p><p class="where">New York</p></div>
+<div class="note y" data-pin="field" style="--r:-2.2deg"><span class="pin green"></span><p class="big">Short courses: the field decides</p><p>for a high school graduate over 45, a certificate or associate degree pays off in fewer than half of fields. nursing, computer engineering technology and HR are among those that do</p><p class="where">New York</p></div>
+<div class="note b" data-pin="retrain" style="--r:1.2deg"><span class="pin red"></span><p class="big">Retrain the clerk, hire the analyst</p><p>for routine jobs, retraining costs an employer about a quarter of hiring someone new. for professional and AI-pressured jobs, hiring new is cheaper, and the worker pays the difference</p><p class="where">New York</p></div>
+<div class="note p" data-pin="nodoor" style="--r:-1deg"><span class="pin red"></span><p class="big">1 in 5 at-risk New York jobs has no nearby door</p><p>about 1.1 million jobs under AI pressure or decline have no close, growing job to retrain into, including software developers and financial managers</p><p class="where">New York</p></div>
+</div>
+</div>
+
+<p class="nextline" style="margin:14px 0 0 8px;font-family:Caveat,cursive;font-size:23px;color:#2E2B26"><b style="font-family:Kalam,cursive;color:#7A2E2A">next:</b> taking the index nationwide, all 50 states compared with New York, and testing it abroad, starting with the UK and Canada</p>
 </div>
 
 <p class="findlinks" style="margin:18px 0 0;font-family:Caveat,cursive;font-size:22px;color:#4A453C">the findings on LinkedIn: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7526336000827215872/" target="_blank" rel="noopener" style="color:#7A2E2A">durability</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7526445354377080833/" target="_blank" rel="noopener" style="color:#7A2E2A">AI adoption</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7527395393433681920/" target="_blank" rel="noopener" style="color:#7A2E2A">education &amp; AI</a></p>
@@ -171,10 +191,12 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
 <script>
 (function () {
   // red = where it hurts, green = a way out
-  var links = [["q","pay","red"],["pay","tech","red"],["tech","hard","red"],["hard","col","red"],["fc","col","red"],["q","fc","red"],
-               ["q","doors","green"],["doors","school","green"],["doors","mgr","green"],["tech","mgr","green"]];
-  var board = document.getElementById("board"), svg = document.getElementById("threads"), psvg = document.getElementById("pins");
-  if (!board || !svg) return;
+  var LINKS = {board: [["q","pay","red"],["pay","tech","red"],["tech","hard","red"],["hard","col","red"],["fc","col","red"],["q","fc","red"],
+               ["q","doors","green"],["doors","school","green"],["doors","mgr","green"],["tech","mgr","green"]],
+               board2: [["miss","back55","red"],["back55","nodoor","red"],["nodoor","retrain","red"],["retrain","keepjob","green"],["keepjob","field","green"]]};
+  document.querySelectorAll(".board[id]").forEach(function (board) {
+  var links = LINKS[board.id] || [], svg = board.querySelector(".threads"), psvg = board.querySelector(".pins");
+  if (!svg) return;
   function pinAt(id) {
     var n = board.querySelector('[data-pin="' + id + '"] .pin'); if (!n) return null;
     var b = board.getBoundingClientRect(), r = n.getBoundingClientRect();
@@ -204,13 +226,14 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
   window.addEventListener("load", draw); window.addEventListener("resize", draw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   draw();
+  });
 })();
 </script>
 <script>
-document.querySelectorAll('.board').forEach(function(c){
+document.querySelectorAll('.board, .stats').forEach(function(c){
   var bar=document.createElement('div');bar.className='boardbar';bar.innerHTML='<button class="prev" aria-label="previous">‹</button><span class="dots"></span><span class="num"></span><button class="next" aria-label="next">›</button>';
   c.parentNode.insertBefore(bar,c.nextSibling);
-  var cards=[].slice.call(c.querySelectorAll(':scope > .note'));var dots=bar.querySelector('.dots');dots.innerHTML=cards.map(function(){return '<i></i>'}).join('');
+  var cards=[].slice.call(c.querySelectorAll(':scope > .note, :scope > .wnote'));var dots=bar.querySelector('.dots');dots.innerHTML=cards.map(function(){return '<i></i>'}).join('');
   var ds=[].slice.call(dots.children),num=bar.querySelector('.num');
   function cur(){var mid=c.scrollLeft+c.clientWidth/2,b=0,bd=1e9;cards.forEach(function(k,i){var d=Math.abs(k.offsetLeft+k.offsetWidth/2-mid);if(d<bd){bd=d;b=i}});return b}
   function upd(){var i=cur();ds.forEach(function(d,j){d.className=j==i?'on':''});num.textContent=(i+1)+' / '+cards.length}
