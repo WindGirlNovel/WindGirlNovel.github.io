@@ -1,0 +1,11 @@
+/* research notes: a little crumpled, like paper that was folded into a pocket */
+.fnote,.board .note,.series,.chart{border-radius:3px 11px 4px 13px/12px 3px 10px 5px}
+.flow .fnotes .fnote,.board .note:not(.c),.flow .series{background-image:url(photos/crumple-hi.png);background-size:380px;background-position:var(--cp,center);background-blend-mode:screen}
+.flow .fnotes .fnote.c,.board .note.c{background-image:url(photos/crumple-hi.png),repeating-linear-gradient(to bottom,transparent 0 25px,rgba(96,128,160,.3) 25px 26px);background-size:380px,auto;background-position:var(--cp,center),0 0;background-blend-mode:screen,normal}
+.fnote::after,.board .note::after,.series::after,.chart::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+  background:url(photos/crumple.jpg) var(--cp,center)/380px;mix-blend-mode:multiply;opacity:.5}
+.chart::after{opacity:.32}
+.series::after{opacity:.4}
+.fnote:nth-child(2n),.board .note:nth-of-type(2n){--cp:30% 70%}
+.fnote:nth-child(3n),.board .note:nth-of-type(3n){--cp:80% 20%}
+.fnote:nth-child(5n),.board .note:nth-of-type(5n){--cp:10% 40%}
