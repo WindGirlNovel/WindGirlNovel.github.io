@@ -21,6 +21,34 @@
 <link rel="stylesheet" href="worn.css">
 <link rel="stylesheet" href="pages.css">
 <script src="pages.js" defer></script>
+<style>.polaroid{padding-bottom:14px!important}.polaroid p{position:static!important;width:0;min-width:100%;box-sizing:border-box;margin:10px 0 0!important;padding:0 4px;line-height:1.15;font-size:19px!important;text-align:center}.polaroid.film .ph::after,.polaroid.film::after{content:none!important;display:none!important}
+.clip{position:relative;width:var(--w);max-width:92%;box-sizing:border-box;padding:10px 10px 12px;background:#FBF8F0;transform:rotate(var(--r));box-shadow:0 8px 14px rgba(40,30,10,.28)}
+.clip.float-r{float:right;margin:8px 0 16px 26px}.clip.float-l{float:left;margin:8px 26px 16px 0}.clip video{display:block;width:100%;background:#111}
+.clip p{margin:8px 0 0;text-align:center;font-family:Caveat,cursive;font-size:19px;line-height:1.15;color:#5E5A52}
+@media (max-width:600px){.clip.float-r,.clip.float-l{float:none;margin:14px auto 18px;width:min(var(--w),78%)}}</style>
+<style>
+.tornq{position:relative;clear:both;max-width:470px;margin:40px auto 10px;padding:34px 36px 30px 60px;transform:rotate(-1.8deg);filter:drop-shadow(0 8px 10px rgba(60,40,10,.28))}
+.tornq .pp{position:absolute;inset:0;clip-path:polygon(0 4%,6% 1%,13% 3.5%,21% .5%,30% 3%,39% 1%,47% 4%,56% .8%,64% 3.2%,73% .4%,82% 2.8%,90% .6%,100% 3%,98.6% 26%,100% 50%,98.8% 74%,100% 97%,91% 99.4%,80% 97.6%,69% 100%,58% 97.8%,47% 99.6%,36% 97.4%,25% 99.8%,14% 97.6%,5% 99.5%,0 97%,1.4% 72%,0 48%,1.2% 24%);background-image:var(--crease-big,none),var(--crease,none),var(--grain,none),linear-gradient(135deg,#F7EFD8 0%,#EFE2BF 45%,#E6D3A4 75%,#DCC48F 100%)}
+.tornq .pp::before{content:"";position:absolute;inset:0;background:var(--wavy-rule,none);background-size:1240px 38px;background-position:0 14px;opacity:.9}
+.tornq .pp::after{content:"";position:absolute;top:0;bottom:0;left:40px;width:6px;background:var(--wavy-margin,none);background-size:6px 900px}
+.tornq .crumple{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 30%,rgba(120,90,40,.10) 31%,transparent 33%),linear-gradient(62deg,transparent 55%,rgba(120,90,40,.09) 56%,transparent 58%),linear-gradient(160deg,transparent 70%,rgba(255,255,255,.25) 71%,transparent 73%);clip-path:inherit}
+.tornq p{position:relative;margin:0}
+.tornq .q{font-family:Caveat,cursive;font-size:31px;line-height:1.25;color:#2F3E5C}
+.tornq .by{margin-top:14px;text-align:right;font-family:Kalam,Caveat,cursive;font-weight:700;font-size:21px;color:#7A2E2A;transform:rotate(-1deg)}
+.tornq .k{font-family:'Special Elite','PT Mono',monospace;font-size:13px;letter-spacing:.06em;color:#6B655B;margin-bottom:8px}
+@media (max-width:600px){.tornq{padding:28px 22px 24px 50px}.tornq .q{font-size:27px}}
+</style>
+<style>.tornq.ch-regalia{max-width:720px;margin:30px auto 26px;padding:34px 36px 30px 62px;transform:rotate(-.8deg)}
+.tornq.ch-regalia .pp{background:linear-gradient(90deg,#2B4C8C 0 14px,#E8B83A 14px 20px,#8A5A2E 20px 28px,transparent 28px),linear-gradient(175deg,#EEF2FA 0%,#F7F0DE 55%,#F2E2C4 100%)!important}
+.tornq.ch-regalia .pp::after{left:46px}
+.tornq.ch-regalia .s{position:relative;margin:0;font-family:Caveat,cursive;font-size:30px!important;line-height:1.34;color:#203A6E}
+.tornq.ch-regalia .s b{color:#8A5A2E}
+.tornq.ch-regalia .ch-cap{position:absolute;top:-30px;right:34px;z-index:3;transform:rotate(9deg);filter:drop-shadow(1px 3px 2px rgba(0,0,0,.25))}
+.tornq.ch-regalia.ch-ded{max-width:760px;margin:6px 0 30px;transform:rotate(-.5deg)}
+.tornq.ch-regalia.ch-ded p.t{position:relative;margin:0 0 12px}.tornq.ch-regalia.ch-ded p.t:last-child{margin:0}.tornq.ch-regalia.ch-ded .clip{z-index:2}
+.tornq.pt-end .q{color:#7E1418!important;font-weight:700;font-size:32px!important}
+@media (max-width:600px){.tornq.pt-end .q{font-size:26px!important}.tornq.ch-regalia{padding:28px 20px 24px 48px}.tornq.ch-regalia .s{font-size:24px!important}}</style>
+<style>.tornq.ch-regalia.cs-end .s{font-family:Kalam,Caveat,cursive!important;font-weight:700;font-size:32px!important;color:#7A2E2A;text-align:center}@media (max-width:600px){.tornq.ch-regalia.cs-end .s{font-size:25px!important}}</style>
 </head>
 <body>
 <div class="season season-desk" aria-hidden="true"></div>
@@ -44,19 +72,21 @@
 <h1 class="page">🎤 Becoming Human Again</h1>
 <div class="flow">
 <p class="t" style="font-style:italic;color:#5E5A52">I had hoped to give a graduate’s address at the ceremony and sent these words to the organizers on short notice. I didn’t get to say them, so I’m keeping them here, for anyone they might reach.</p>
-<p class="t" style="font-family:'Marck Script',Caveat,cursive;font-size:28px;color:#2F3E5C">Fellow graduates —</p>
+<figure class="polaroid film float-r" style="--r:2.5deg;--w:240px"><div class="ph"><img src="photos/choose-portrait.jpg" alt="me in my cap, tassel and hood at the ceremony" loading="lazy"></div><p>Albany, December 2026</p></figure><p class="t" style="font-family:'Marck Script',Caveat,cursive;font-size:28px;color:#2F3E5C">Fellow graduates 🎓 —</p>
 <p class="t">“A valuable asset.” How many of us have written those three words on a résumé, or read them in a letter someone kind wrote on our behalf? We mean them as pride.</p>
 <p class="t">And listen to what the word really is: an asset is a thing on a balance sheet — something a company owns, uses, and writes down a little more each year. In three good-hearted words, we file ourselves into someone else’s ledger. A resource in their plan. Paid for our time.</p>
 <p class="t">So let me say the thing I most want us to remember today.</p>
 <p class="t">We are walking out into a world that would love to make us efficient. Smooth. Measurable. A world that, more and more, can do our skills faster than we can — and will be glad to replace us the moment we become only a function.</p>
 <p class="t">And what this education gave us is not only skills. A machine has skills. What we were taught — in every hard question we sat with, every argument we had to build, every late paper that made us think — is the human part. Judgment. The whole picture. The instinct for what matters, and why. The nerve to ask whether a thing is right, not only whether it works. That is the part no system can automate, and it is the part the world will need most.</p>
-<p class="t">Look around this room. The talent here was never only in the badges we are collecting. It was in the mothers who studied at midnight. The immigrants who built a whole life in a second language. The ones who were a digit at work all day and a scholar by night. The business owners, the parents, the late bloomers, the quiet fighters. The degree is real — I am proud of mine, and of yours. And it is not what makes us worth something.</p>
+<p class="t">Look around this room. The talent here was never only in the badges we are collecting. It was in the mothers who studied at midnight. The immigrants who built a whole life in a second language. The ones who were a digit at work all day and a scholar by night. The business owners, the parents, the late bloomers, the quiet fighters. The degree is real — I am proud of mine, and of yours 🎓 And it is not what makes us worth something.</p>
 <p class="t">I learned something small this year that I will carry. In my internship, I was given trust — real freedom to build. And with that trust, I made something better than I knew I could. That is the secret, I think, for all of us. We do not become our best when we are controlled and watched and told exactly what to do. We become our best when someone believes we are more than a task — and when we finally believe it about ourselves.</p>
-<p class="t">So here is my wish for us. Don’t shrink to fit the slot. Don’t let any job, or any machine, turn you into a product, or a line on a ledger. Bring what only you can bring — how you think, how you imagine, what you make, what you refuse to stop caring about. Keep the questions. Keep the wonder. Keep the stubborn, inconvenient, irreplaceable human in you alive.</p>
-<p class="t" style="font-family:Kalam,Caveat,cursive;font-weight:700;font-size:30px;color:#7A2E2A;transform:rotate(-1deg)">Not a valuable asset. A whole human being.</p>
-<p class="t">The future will be full of intelligence. Let us be the ones who stay human inside it.</p>
-<p class="t">Congratulations. We earned this — and we are only beginning.</p>
-<p class="t">Thank you.</p>
+<p class="t">So here is my wish for us. Don’t shrink to fit the slot. Don’t let any job, or any machine, turn you into a product, or a line on a ledger. Bring what only you can bring — how you think, how you imagine, what you make, what you refuse to stop caring about. Keep the questions. Keep the wonder ✨ Keep the stubborn, inconvenient, irreplaceable human in you alive.</p>
+<p class="t" style="font-family:Kalam,Caveat,cursive;font-weight:400;font-size:30px;color:#7A2E2A;transform:rotate(-1deg)">Not a valuable asset. A whole human being 💛</p>
+<div class="clear"></div>
+<div class="tornq ch-regalia cs-end"><div class="pp"></div><div class="crumple"></div><span class="ch-cap" aria-hidden="true"><svg viewBox="0 0 80 70" width="62" height="54"><path d="M22 26 C23 34 24 39 25 42 C35 46 45 46 55 42 C56 38 57 33 58 26 Z" fill="#1F3366" stroke="#141D36" stroke-width="1.6"/><path d="M40 6 L76 20 L40 32 L4 20 Z" fill="#2B4C8C" stroke="#141D36" stroke-width="2"/><circle cx="40" cy="19" r="2.6" fill="#E8B83A"/><path d="M40 19 C52 20 64 21 74 21 C75 27 75 32 75 36" stroke="#E8B83A" stroke-width="2.2" fill="none"/><path d="M72 36 L78 36 L79 41 L71 41 Z" fill="#C9962B"/><path d="M71.5 41 L70.5 56 M74 41 L74 57 M76.5 41 L77.5 56" stroke="#E8B83A" stroke-width="1.8"/></svg></span><p class="s">The future will be full of intelligence 🤖<br>Let us be the ones who stay human inside it ❤️</p></div>
+
+<p class="t">Congratulations 👏👏👏 We earned this — and we are only beginning 🎓</p>
+<p class="t">Thank you 🙏</p>
 <div class="clear"></div>
 </div>
 <footer class="site-foot" style="clear:both;margin-top:60px;padding-top:26px;border-top:1.5px dashed rgba(122,74,34,.35)">
