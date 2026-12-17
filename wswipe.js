@@ -2,7 +2,7 @@
 (function(){
   var c=document.querySelector('.wslides'); if(!c) return;
   var bar=document.querySelector('.wswipebar'); if(!bar) return;
-  var cards=[].slice.call(c.querySelectorAll('.feat, .pstar, .little'));
+  var cards=[].slice.call(c.querySelectorAll('.feat, .pstar, .ck-soon, .little'));
   var dots=bar.querySelector('.dots'); dots.innerHTML=cards.map(function(){return '<i></i>'}).join('');
   var ds=[].slice.call(dots.children), num=bar.querySelector('.num');
   function cur(){var mid=c.scrollLeft+c.clientWidth/2,best=0,bd=1e9;cards.forEach(function(k,i){var m=k.offsetLeft-c.offsetLeft+k.offsetWidth/2,d=Math.abs(m-mid);if(d<bd){bd=d;best=i}});return best}
